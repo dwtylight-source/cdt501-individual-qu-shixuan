@@ -333,7 +333,7 @@ def main() -> None:
     add_inline(p, "Individual project files: ", size=9.5)
     add_hyperlink(
         p,
-        "https://github.com/Alauron1/cdt501-individual-qu-shixuan",
+        "https://github.com/dwtylight-source/cdt501-individual-qu-shixuan",
         "GitHub repository",
         size=9.5,
     )
@@ -646,7 +646,7 @@ def main() -> None:
     heading(doc, "Attribution and AI assistance")
     body(
         doc,
-        "**Data and code availability.** The individual project files are in `individual/layer2/` and in the public repository at https://github.com/Alauron1/cdt501-individual-qu-shixuan; the group prototype is `AIYoukai/patchguard-demo` at `main` 5c4b3ab plus the merger commit e445d03 (Meng de Dou Dui, 2026). The raw mutant rows (`results/raw.json`), the summary (`results/summary.json`), the 80 receipts (`results/receipts/`), the validation records and the figures are in the same folder. No external dataset was collected; the only data are the group's fixture library and the outputs of the scripts in this folder.",
+        "**Data and code availability.** The individual project files are in `individual/layer2/` and in the public repository at https://github.com/dwtylight-source/cdt501-individual-qu-shixuan; the group prototype is `AIYoukai/patchguard-demo` at `main` 5c4b3ab plus the merger commit e445d03 (Meng de Dou Dui, 2026). The raw mutant rows (`results/raw.json`), the summary (`results/summary.json`), the 80 receipts (`results/receipts/`), the validation records and the figures are in the same folder. No external dataset was collected; the only data are the group's fixture library and the outputs of the scripts in this folder.",
     )
     body(
         doc,

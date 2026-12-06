@@ -307,7 +307,7 @@ def main() -> None:
     add_inline(p, "个人项目文件：", size=10, east="SimSun")
     add_hyperlink(
         p,
-        "https://github.com/Alauron1/cdt501-individual-qu-shixuan",
+        "https://github.com/dwtylight-source/cdt501-individual-qu-shixuan",
         "GitHub 仓库",
         size=10,
     )
@@ -482,7 +482,7 @@ def main() -> None:
 
     add_pagebreak(doc)
     add_heading(doc, "致谢与 AI 使用说明")
-    add_body(doc, "**数据与代码可用性。** 个人项目文件在 `individual/layer2/`，并见公开仓库 https://github.com/Alauron1/cdt501-individual-qu-shixuan；小组原型是 `AIYoukai/patchguard-demo` 的 `main` 5c4b3ab 加 merger 提交 e445d03 (Meng de Dou Dui, 2026)。原始变异体行（`results/raw.json`）、摘要（`results/summary.json`）、80 份凭证（`results/receipts/`）、验证记录和图都在同一文件夹。未收集外部数据集；唯一数据是小组固定库和该文件夹脚本的输出。")
+    add_body(doc, "**数据与代码可用性。** 个人项目文件在 `individual/layer2/`，并见公开仓库 https://github.com/dwtylight-source/cdt501-individual-qu-shixuan；小组原型是 `AIYoukai/patchguard-demo` 的 `main` 5c4b3ab 加 merger 提交 e445d03 (Meng de Dou Dui, 2026)。原始变异体行（`results/raw.json`）、摘要（`results/summary.json`）、80 份凭证（`results/receipts/`）、验证记录和图都在同一文件夹。未收集外部数据集；唯一数据是小组固定库和该文件夹脚本的输出。")
     add_body(doc, "**小组工作。** 小组报告 (Meng de Dou Dui, 2026) 定义了三层设计、四字段凭证和 60% 阈值。我的小组贡献是第 2 层：留出用例、变异体预算和凭证模式 (Meng de Dou Dui, 2026, Table 3)。固定库、48 个测试和流水线属于小组；我没有修改。个人工作是可执行的第 2 层：`mutate.py`、`runner.py`、`collect.py`、`analyze.py`、`validate_model.py`、`fuzz_survivors.py`、`heldout.py`、`results/receipts/` 下的凭证以及第 4–5 节的测量。")
     add_body(doc, "**AI 辅助。** 我使用 DeepSeek V4.1 Flash，通过 OpenCode 访问 (DeepSeek, 2026) 作为编码和起草助手。模型生成了 harness 和分析脚本的初稿、25 个留出用例、表格和图代码、以及本报告初稿。它没有生成小组的库或测试，也没有选择研究问题；我设定了问题、函数级单元、预算水平和报告负面结果的决定。")
     add_body(doc, "**我如何检查模型输出。** (1) 基线：未改动的库在每次运行前后都通过 48/48 测试和 25/25 留出用例。(2) 变异体：每个变异体都编译，AST 与原文件比较，移除无操作源码，生成器限制在一个函数体内。(3) 第一个 harness 只捕获 `Exception`，但 `pytest.raises` 抛出 `Failed`，它是 `BaseException`；第一次收集运行在第一个这样的变异体上崩溃，而不是记录失败。我改为捕获 `BaseException`，同时重新抛出 `KeyboardInterrupt` 和 `SystemExit`，并重新运行完整收集。(4) 第一个弱化模型把所有非 `AssertionError` 视为幸存；对真实编辑测试文件的验证显示 10 个不一致，都是断言表达式内部抛出的异常。我把规则改为检查最后一个测试文件栈帧的 traceback，并重新验证：62/62 一致。(5) 我对 38 个完整套件幸存者在每个函数 3,000 个输入上做模糊测试；31 个显示行为差异。(6) 我从 `results/raw.json` 重新计算表 2–3 的百分比，并检查每个正文引用都有参考文献条目。模型文字被修改以删除数据不支持的主张（例如，“分数检测 agent 测试编辑”改为“分数在该固定库上检测模拟高风险编辑”）。")
